@@ -3,8 +3,8 @@ templates 회원 가입 페이지 만들기.
 
 This is a normal paragraph:
 
-def register(request):
-    return render(request, 'register.html')
+    def register(request):
+        return render(request, 'register.html')
 
 end code block
 
@@ -28,9 +28,9 @@ end code block
 
 This is a normal paragraph:
 
-from django.shortcuts import render
-from .models import Fcuser
-from django.http import HttpResponse
+     from django.shortcuts import render
+    from .models import Fcuser
+    from django.http import HttpResponse
 
  def register(request):
      if request.method == 'GET':
@@ -66,9 +66,9 @@ Models의 class를 호출해서 객체를 생성한다.
 
 This is a normal paragraph:
 
-from django.contrib.auth.hashers import make_password
+    from django.contrib.auth.hashers import make_password
 
-password=make_password(password)
+    password=make_password(password)
 
 end code block
 
@@ -80,9 +80,9 @@ settings.py에다 static 경로 설정하기
 
 This is a normal paragraph:
 
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),
-]
+    STATICFILES_DIRS = [
+        os.path.join(BASE_DIR, 'static'),
+    ]
 
 end code block
 
@@ -90,7 +90,7 @@ html 에서
 
 This is a normal paragraph:
 
-<link rel="stylesheet" href="/static/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/bootstrap.min.css" />
 
 end code block
 
@@ -100,7 +100,7 @@ end code block
 
 This is a normal paragraph:
 
-from djnago.contrib.auth.hashers import check_password
+    from djnago.contrib.auth.hashers import check_password
 
  res_data = {}
  
@@ -111,7 +111,7 @@ from djnago.contrib.auth.hashers import check_password
  else:
       res_data['error'] = '비밀번호를 틀렸습니다.'
 
-return render(request, 'loginhtml', res_data )
+ return render(request, 'loginhtml', res_data )
 
 end code block
 
@@ -123,20 +123,20 @@ end code block
 
 This is a normal paragraph:
 
-from django.shortcuts import redirect
+    from django.shortcuts import redirect
 
-def home(request):
-    user_id = request.session.get('user')
+    def home(request):
+        user_id = request.session.get('user')
 
-    if user_id:
-        fcuser = Fcuser.objects.get(pk=user_id)
-        return HttpResponse(fcuser.username)        
+        if user_id:
+            fcuser = Fcuser.objects.get(pk=user_id)
+            return HttpResponse(fcuser.username)        
 
-      return HttpResponse('Home')
+          return HttpResponse('Home')
 
-request.session['user'] = fcuser.id
+    request.session['user'] = fcuser.id
 
-return redirect('/') # home으로 설정 '/'
+    return redirect('/') # home으로 설정 '/'
 
 end code block
 
@@ -152,10 +152,10 @@ session은 클라이언트가 식별할수있는 기준이 될수있다.
 
 This is a normal paragraph:
 
-def logout(request):
-    if request.session,get('user'):
-        del(request.session['user'])
+    def logout(request):
+        if request.session,get('user'):
+            del(request.session['user'])
 
-    return redirect('/')
+        return redirect('/')
 
 end code block
