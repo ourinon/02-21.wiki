@@ -150,12 +150,13 @@ session은 클라이언트가 식별할수있는 기준이 될수있다.
 
 로그아웃 로직
 
-
 '''
+
     def logout(request):
         if request.session,get('user'):
             del(request.session['user'])
 
         return redirect('/')
+
 '''
 
